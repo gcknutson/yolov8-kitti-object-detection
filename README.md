@@ -1,5 +1,4 @@
-—# Improving Object Detection Performance Using YOLOv8 on the KITTI Dataset
-
+# Improving Object Detection Performance Using YOLOv8 on the KITTI Dataset
 MIT Hands-On Deep Learning final project (15.773). Trains and evaluates YOLOv8 object detection on the KITTI autonomous-driving dataset, comparing how resolution and data augmentation affect detection accuracy, with the results framed against real-world aerospace/autonomy perception pipelines (onboard EO/lidar/radar processing for obstacle detection and navigation).
 
 ## Problem
