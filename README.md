@@ -29,6 +29,24 @@ Class-level (high-resolution model): Car 0.947 mAP50, Cyclist 0.800, Pedestrian 
 ## Findings
 
 Heavier augmentation didn't move the needle, KITTI already has enough lighting/perspective variation that more augmentation added little. Resolution did: going from 640 to 960 raised mAP50 from 0.761 to 0.838, the single biggest lever tested. That tradeoff (detection accuracy vs. GPU memory and inference latency) is the same one autonomous platforms face running perception models on edge compute, higher resolution helps small-object detection but costs speed, so real systems have to pick a resolution that clears both accuracy and real-time latency bars.
+## Post-Course Extension
+
+The class ended with a grade, not a settled conclusion. Afterward I independently pressure-tested the resolution finding rather than treating one dataset's result as the final answer.
+
+Cross-architecture benchmarking: compared against other YOLO versions. Newer architectures gave incremental gains at best, confirming architecture choice wasn't the real bottleneck, data quality and resolution mattered more.
+
+
+COCO Evaluation API: re-scored predictions independently of Ultralytics' own validator. Overall mAP was hiding the real story, AP on small objects tracked the actual problem far better than the aggregate number.
+
+F1 score and precision-recall analysis: surfaced the operational tradeoff directly. High recall is worthless in an autonomous system if false positives pile up, and the right operating point depends on the mission.
+
+TensorBoard: shifted focus from the final metric to the training process itself, watching loss curves to catch overfitting rather than just checking a final score.
+
+FiftyOne: the most valuable step. Reviewing failures image by image, not aggregate metrics, surfaced consistent failure modes such as distant objects, partial occlusions, and low-resolution targets.
+
+Bootstrap confidence intervals: researched as a way to test whether the mAP improvement was statistically meaningful or within noise, rather than reporting a leaderboard number at face value.
+
+This extension stayed informal, Colab notebooks rather than a second paper, but it changed how I evaluate a model. Building it is only part of the job. Understanding failure modes, choosing the right metric, and checking statistical significance matter just as much as the training run itself.
 
 ## Files
 
